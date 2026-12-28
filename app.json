@@ -1,13 +1,14 @@
 {
   "expo": {
-    "name": "sofor-takip",
+    "name": "Şoför Takip",
     "slug": "sofor-takip",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.evlnakliyat.sofortakip"
     },
     "android": {
       "adaptiveIcon": {
@@ -15,10 +16,20 @@
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
-      }
+      },
+      "package": "com.evlnakliyat.sofortakip"
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-sqlite",
+      "expo-sharing"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "41e3e59e-c7f5-495f-a873-0185f8068be7"
+      }
     }
   }
 }
