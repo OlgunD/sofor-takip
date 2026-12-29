@@ -88,7 +88,7 @@ function Giris() {
   };
 
   return h(ScrollView, { contentContainerStyle: s.icerik, keyboardShouldPersistTaps: 'handled' },
-    h(Text, { style: s.baslik }, 'Şoför Oturum Takip'),
+    h(Text, { style: s.baslik }, 'Sürücü Oturum Takibi'),
     h(View, { style: s.kart },
       h(Alan, { etiket: 'TC Kimlik No', value: tc, keyboardType: 'number-pad', maxLength: 11,
         onChangeText: (t) => setTc(t.replace(/\D/g, '')) }),
@@ -152,8 +152,8 @@ const pdfKur = (liste) => {
   th{background:#0f172a;color:#fff;text-align:left;padding:4px}
   td{border-bottom:1px solid #cbd5e1;padding:4px}
   </style></head><body>
-  <h1>Şoför Oturum Takip - Şoför Listesi</h1>
-  <p>Rapor tarihi: ${trTarih(isoYap(bugunNo()))} | Şoför sayısı: ${liste.length} | Kural: son 180 günde en fazla 90 gün</p>
+  <h1>Sürücü Oturum Takibi - Sürücü Listesi</h1>
+  <p>Rapor tarihi: ${trTarih(isoYap(bugunNo()))} | Sürücü sayısı: ${liste.length} | Kural: son 180 günde en fazla 90 gün</p>
   <table><thead><tr><th>TC</th><th>Ad Soyad</th><th>Vize bitiş</th><th>Vize durumu</th><th>Kullanılan</th><th>Kalan</th><th>Aşım</th><th>Durum</th><th>Düzelme</th></tr></thead>
   <tbody>${satir}</tbody></table></body></html>`;
 };
@@ -291,7 +291,7 @@ function Panel({ id, yonetici = false, geri }) {
       h(TarihAlani, { etiket: 'Vize bitiş', deger: vs, degistir: setVs }),
       h(Dugme, { yazi: 'Bilgileri kaydet', onPress: bilgiKaydet, kapali: mesgul })),
     h(View, { style: s.kart },
-      h(Text, { style: s.altBaslik }, yonetici ? 'Şoföre yeni şifre ver' : 'Şifremi değiştir'),
+      h(Text, { style: s.altBaslik }, yonetici ? 'Sürücüye yeni şifre ver' : 'Şifremi değiştir'),
       h(Alan, { etiket: 'Yeni şifre', value: yeniSifre, onChangeText: setYeniSifre, autoCapitalize: 'none' }),
       h(Dugme, { yazi: 'Şifreyi değiştir', onPress: sifreDegistir, kapali: mesgul }),
       h(Dugme, { yazi: 'Hesabı sil', renk: '#b91c1c', onPress: hesapSil, kapali: mesgul })));
@@ -418,7 +418,7 @@ function Ana() {
   if (!oturum) return h(Giris);
   return h(View, { style: s.dolu },
     h(View, { style: s.serit },
-      h(Text, { style: s.seritYazi }, ben?.yonetici ? 'Yönetici' : 'Şoför Oturum Takip'),
+      h(Text, { style: s.seritYazi }, ben?.yonetici ? 'Yönetici' : 'Sürücü Oturum Takibi'),
       h(Text, { style: s.seritYazi, onPress: () => sb.auth.signOut({ scope: 'local' }) }, 'Çıkış yap')),
     hata ? h(View, { style: s.icerik }, h(Text, { style: s.kirmizi }, hata), h(Dugme, { yazi: 'Tekrar dene', onPress: profil }))
       : !ben || ben.id !== uid ? h(ActivityIndicator, { size: 'large', style: s.bekle })
