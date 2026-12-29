@@ -8,7 +8,7 @@
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.evlnakliyat.sofortakip"
+      "bundleIdentifier": "com.olgun.oturumtakip"
     },
     "android": {
       "adaptiveIcon": {
@@ -17,7 +17,7 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "package": "com.evlnakliyat.sofortakip"
+      "package": "com.olgun.oturumtakip"
     },
     "web": {
       "favicon": "./assets/favicon.png"
