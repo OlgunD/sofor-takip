@@ -43,6 +43,14 @@ export const gunSayisi = (cikis, donus, bugun = bugunNo()) => {
   return Math.max(1, son - bas + 1);
 };
 
+export const AB_DISI = ["ingiltere","sirbistan","bosna","makedonya","arnavutluk","karadag","kosova","turkiye","ukrayna","moldova","rusya","gurcistan","beyaz rusya","azerbaycan","ermenistan"];
+
+export const ulkeNormal = (ad) => (ad || "").toLowerCase()
+  .replace(/ı/g,"i").replace(/İ/g,"i").replace(/ş/g,"s").replace(/ğ/g,"g")
+  .replace(/ü/g,"u").replace(/ö/g,"o").replace(/ç/g,"c").trim();
+
+export const sayilmayanGun = (s) => (s.ab_disi_gun && s.ab_disi_gun > 0 ? s.ab_disi_gun : 0);
+
 // seferler: [{ cikis: 'YYYY-AA-GG', donus: 'YYYY-AA-GG' | null }]
 export function hesapla(seferler, bugun = bugunNo()) {
   const gunler = new Set(); // Set ayni gunu ikinci kez saymaz
@@ -51,7 +59,8 @@ export function hesapla(seferler, bugun = bugunNo()) {
     const bas = gunNo(s.cikis);
     const son = s.donus ? Math.min(gunNo(s.donus), bugun) : bugun;
     if (!s.donus && bas <= bugun) yurtdisinda = true;
-    for (let g = Math.max(bas, bugun - PENCERE); g <= son; g++) gunler.add(g);
+    const atla = sayilmayanGun(s);
+    for (let g = Math.max(bas, bugun - PENCERE); g <= son - atla; g++) gunler.add(g);
   }
   const say = (son) => {
     let n = 0;

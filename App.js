@@ -188,6 +188,7 @@ function Ozet({ sonuc, vizeBitis, kisa = false }) {
 function Panel({ id, yonetici = false, geri }) {
   const [kisi, setKisi] = useState(null);
   const [seferler, setSeferler] = useState([]);
+  const [abDisi, setAbDisi] = useState('');
   const [hata, setHata] = useState('');
   const [mesgul, setMesgul] = useState(false);
   const [ad, setAd] = useState('');
@@ -229,7 +230,7 @@ function Panel({ id, yonetici = false, geri }) {
     if (e < b) return uyar('Vize bitişi başlangıçtan önce olamaz.');
     if (await calistir(sb.from('surucular').update({ ad_soyad: ad.trim(), vize_baslangic: b, vize_bitis: e }).eq('id', id), 'Bilgiler kaydedildi.')) await yukle();
   };
-  const formuTemizle = () => { setDuzenlenen(null); setCikis(''); setDonus(''); };
+  const formuTemizle = () => { setDuzenlenen(null); setCikis(''); setAbDisi(''); setDonus(''); };
   const seferKaydet = async () => {
     const c = trdenIso(cikis);
     const d = donus ? trdenIso(donus) : null;
@@ -244,7 +245,7 @@ function Panel({ id, yonetici = false, geri }) {
     if (!d && digerleri.some((x) => x.cikis > c || x.donus > c)) {
       return uyar('Bu çıkıştan sonra başka sefer var. Dönüş tarihini de yazın.');
     }
-    const satir = { cikis: c, donus: d };
+    const satir = { cikis: c, donus: d, ab_disi_gun: Number(abDisi) || 0 };
     const istek = duzenlenen
       ? sb.from('seferler').update(satir).eq('id', duzenlenen)
       : sb.from('seferler').insert({ ...satir, surucu_id: id });
@@ -273,12 +274,15 @@ function Panel({ id, yonetici = false, geri }) {
       h(Text, { style: s.altBaslik }, duzenlenen ? 'Seferi düzenle' : 'Yeni sefer'),
       h(TarihAlani, { etiket: 'Yurtdışına çıkış', deger: cikis, degistir: setCikis }),
       h(TarihAlani, { etiket: 'Türkiye\'ye dönüş (dönmediyse boş)', deger: donus, degistir: setDonus }),
+      h(Alan, { etiket: 'AB dışı gün (İngiltere, Sırbistan vb.)', value: abDisi, onChangeText: (t) => setAbDisi(t.replace(/\D/g, '')), klavye: 'numeric' }),
+      h(Text, { style: s.ipucu }, 'Bu seferde oturum sayılmayan gün varsa yazın. Yoksa boş bırakın.'),
       h(Dugme, { yazi: 'Seferi kaydet', onPress: seferKaydet, kapali: mesgul }),
       duzenlenen && h(Dugme, { yazi: 'Vazgeç', renk: '#475569', onPress: formuTemizle })),
     h(View, { style: s.kart },
       h(Text, { style: s.altBaslik }, `Seferler (${seferler.length})`),
       seferler.map((x) => h(View, { key: x.id, style: s.sefer },
         h(Text, { style: s.yazi }, `${trTarih(x.cikis)} → ${x.donus ? trTarih(x.donus) : 'yurtdışında'}  •  ${x.donus ? gunSayisi(x.cikis, x.donus) + ' gün' : gunSayisi(x.cikis) + ' gündür yurtdışında'}`),
+        x.ab_disi_gun > 0 && h(Text, { style: s.ipucu }, `AB dışı ${x.ab_disi_gun} gün sayılmadı`),
         h(View, { style: s.sira },
           h(Text, { style: s.link, onPress: () => { setDuzenlenen(x.id); setCikis(trTarih(x.cikis)); setDonus(x.donus ? trTarih(x.donus) : ''); } }, 'Düzenle'),
           h(Text, { style: s.linkSil, onPress: () => sor('Sefer silinecek.', async () => {
